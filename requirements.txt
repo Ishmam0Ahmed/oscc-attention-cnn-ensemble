@@ -1,0 +1,34 @@
+# OSCC Attention-Augmented CNN Ensemble — dependencies
+# Tested on Python 3.12 (Kaggle GPU environment, NVIDIA P100 / T4)
+#
+#   pip install -r requirements.txt
+#
+# For a CUDA-specific PyTorch build, install torch/torchvision from
+# https://pytorch.org/get-started/locally/ first, then run the line above.
+
+# --- Deep learning ---
+torch>=2.0.0
+torchvision>=0.15.0
+
+# --- Numerics & classical ML ---
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+statsmodels>=0.14.0          # McNemar's exact test
+
+# --- Image processing ---
+opencv-python>=4.8.0         # CLAHE, bilateral filter, colour-space conversion
+scikit-image>=0.21.0         # SSIM for preprocessing quality assessment
+Pillow>=10.0.0
+
+# --- Visualisation ---
+matplotlib>=3.7.0
+seaborn>=0.12.0              # confusion matrix heatmap
+
+# --- Data access & utilities ---
+kagglehub>=0.2.0             # automatic dataset download
+psutil>=5.9.0                # hardware/memory reporting in the summary cell
+
+# --- Notebook environment ---
+jupyter>=1.0.0
+ipykernel>=6.25.0

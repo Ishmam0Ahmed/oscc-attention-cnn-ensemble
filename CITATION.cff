@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: >-
+  Attention-Augmented Deep Learning Ensemble for Oral Squamous Cell Carcinoma
+  Detection: A Comparative Study of Magnification Levels and Preprocessing
+  Techniques
+message: >-
+  If you use this software or its results, please cite it using the metadata
+  from this file.
+type: software
+authors:
+  - family-names: Abdullah
+    given-names: Hasnat
+    affiliation: >-
+      Department of Computer Science and Engineering, East West University,
+      Dhaka, Bangladesh
+  - family-names: Ahmed
+    given-names: Ishmam
+    affiliation: >-
+      Department of Computer Science and Engineering, East West University,
+      Dhaka, Bangladesh
+abstract: >-
+  A deep learning framework for binary classification of oral squamous cell
+  carcinoma (OSCC) versus normal oral tissue from histopathological images at
+  100x and 400x magnification. Fourteen CNN configurations (seven baseline
+  backbones and seven attention-augmented variants using CBAM, ECA and
+  Self-Attention) are compared under two preprocessing strategies, alongside
+  soft-voting ensembles and deep feature fusion. The best configuration
+  achieves 94.31% test accuracy, an AUC-ROC of 0.979 and 100% sensitivity,
+  with Grad-CAM visualisations confirming that predictions are driven by
+  diagnostically meaningful tissue regions.
+keywords:
+  - oral squamous cell carcinoma
+  - deep learning
+  - convolutional neural network
+  - attention mechanism
+  - CBAM
+  - Grad-CAM
+  - histopathology
+  - transfer learning
+  - ensemble learning
+  - medical image analysis
+license: MIT
+date-released: '2026-09-01'
