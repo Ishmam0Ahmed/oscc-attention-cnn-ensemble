@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTE ON THE DATASET AND INTENDED USE
-
-This license covers the source code and documentation in this repository only.
-The oral cancer histopathology dataset used by these notebooks is hosted on
-Kaggle and is subject to its own licensing terms.
-
-This software is a research and coursework artefact. It is NOT a medical device
-and has not been validated for clinical use. It must not be used to diagnose,
-treat, or make any medical decision about a patient.
