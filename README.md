@@ -419,6 +419,12 @@ Thanks to the Kaggle community for providing the oral cancer histopathology data
 and to the open-source deep learning community for maintaining PyTorch and related
 libraries.
 
+## Disclaimer
+
+This is a research and coursework artefact. It is **not a medical device**, has not been
+validated for clinical use, and must not be used to diagnose, treat, or make any medical
+decision about a patient.
+
 ## License
 
 Released under the [MIT License](LICENSE). The dataset is subject to its own
