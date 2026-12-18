@@ -8,6 +8,10 @@ classification of oral histopathology images (Normal vs. OSCC).
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Notebooks](https://img.shields.io/badge/Jupyter-notebooks-F37626?logo=jupyter&logoColor=white)](notebooks/)
 
+### ▶️ [Explore the results live](https://ishmam0ahmed.github.io/oscc-attention-cnn-ensemble/)
+
+Compare all 17 models on any metric, see what attention changed for each backbone, and drag across a slide to reveal the Grad-CAM heatmap.
+
 ---
 
 ## Overview
@@ -244,6 +248,8 @@ oscc-attention-cnn-ensemble/
 │   ├── confusion_matrix.png
 │   ├── roc_curve.png
 │   └── gradcam_*.jpg
+├── index.html                             # live results page (GitHub Pages)
+├── site/                                  # results page code and data
 ├── requirements.txt
 ├── CITATION.cff
 ├── LICENSE

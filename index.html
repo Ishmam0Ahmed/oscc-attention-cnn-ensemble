@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detecting oral cancer in histopathology images with an attention CNN ensemble</title>
+  <meta name="description" content="14 CNN configurations, attention modules and soft-voting ensembles for oral squamous cell carcinoma detection: 94.31% accuracy and 100% sensitivity, with Grad-CAM explanations. By Hasnat Abdullah and Ishmam Ahmed.">
+  <meta name="author" content="Hasnat Abdullah, Ishmam Ahmed">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234b2e83'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%23e58aaa'/%3E%3Ccircle cx='21' cy='19' r='5' fill='%23e58aaa'/%3E%3Ccircle cx='12' cy='23' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">OSCC Attention-CNN Ensemble</span>
+    <nav>
+      <span>By Hasnat Abdullah and <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a></span>
+      <a href="https://github.com/Ishmam0Ahmed/oscc-attention-cnn-ensemble">Source code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Spotting oral cancer in tissue slides without missing a single case.</h1>
+      <p>Oral squamous cell carcinoma makes up over 90% of mouth cancers, and most cases are found late. We trained and compared 14 convolutional networks, with and without attention modules, on biopsy images at two magnifications. A soft-voting ensemble of the five strongest reached <strong>94.31% accuracy</strong> and caught <strong>every cancer image</strong> in the test set.</p>
+      <p class="links">
+        <a class="btn" href="paper/OSCC_Attention_Ensemble_Paper.pdf">Read the paper (PDF)</a>
+        <a class="btn outline" href="https://github.com/Ishmam0Ahmed/oscc-attention-cnn-ensemble/tree/main/notebooks">Open the notebooks</a>
+      </p>
+    </section>
+
+    <section class="cam" aria-labelledby="cam-title">
+      <div class="cam-view">
+        <div class="cam-frame">
+          <canvas id="cam-before" width="676" height="676" aria-label="Original tissue image"></canvas>
+          <canvas id="cam-after" width="676" height="676" aria-label="Grad-CAM overlay"></canvas>
+          <span class="cam-handle" id="cam-handle" aria-hidden="true"></span>
+          <span class="cam-tag left">Tissue</span>
+          <span class="cam-tag right">Where the model looks</span>
+        </div>
+        <label class="sr-only" for="cam-slider">Reveal the Grad-CAM overlay</label>
+        <input type="range" id="cam-slider" min="0" max="100" value="50">
+      </div>
+      <div class="cam-text">
+        <h2 id="cam-title">Drag across a slide to see what the model sees</h2>
+        <p>Grad-CAM highlights the regions that pushed the network towards its answer. On cancer tissue it lights up crowded, irregular cells and disordered layers, the same features a pathologist looks for. On normal tissue the heat is faint and spread out.</p>
+        <div class="segmented" id="cam-samples" role="group" aria-label="Choose a sample"></div>
+        <p class="cam-caption" id="cam-caption"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="models-title">
+      <h2 id="models-title">All 17 models, side by side</h2>
+      <p class="lede">400× magnification with full preprocessing. Choose a metric; hover or focus a bar for every number.</p>
+      <div class="tabs" id="metric-tabs" role="tablist" aria-label="Metric"></div>
+      <p class="metric-note" id="metric-note"></p>
+      <div class="legend" data-groups="baseline,attention,ensemble"></div>
+      <svg id="models-chart" class="chart" role="img" aria-label="Bar chart of the 17 models for the chosen metric"></svg>
+      <details class="table-view">
+        <summary>Show the results as a table</summary>
+        <div class="table-wrap"><table id="models-table"></table></div>
+      </details>
+    </section>
+
+    <section aria-labelledby="attn-title">
+      <h2 id="attn-title">Attention helped six of seven networks</h2>
+      <p class="lede">Accuracy before and after inserting an attention module ahead of the final pooling layer. The mean gain is 2.41 points. EfficientNet-B0 is the exception: it already has squeeze-and-excitation attention built in, so CBAM added redundancy instead of new information.</p>
+      <div class="legend" data-groups="baseline,attention" data-baseline="Without attention" data-attention="With attention"></div>
+      <svg id="attn-chart" class="chart" role="img" aria-label="Accuracy of seven backbones with and without attention"></svg>
+    </section>
+
+    <section aria-labelledby="ablation-title">
+      <h2 id="ablation-title">Magnification and preprocessing</h2>
+      <p class="lede">Stain normalisation and contrast enhancement (CLAHE) matter most at 400×, where fine detail in the cell nuclei carries the signal.</p>
+      <div class="table-wrap">
+        <table class="grid-table">
+          <thead><tr><th></th><th>Resize only</th><th>Full preprocessing</th></tr></thead>
+          <tbody>
+            <tr><th>100×</th><td><b>91.87%</b><span>MobileNetV2 or Soft-Vote Top-5</span></td><td><b>92.68%</b><span>Feature Fusion</span></td></tr>
+            <tr><th>400×</th><td><b>91.87%</b><span>Soft-Vote Top-2</span></td><td class="win"><b>94.31%</b><span>Soft-Vote Top-5</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="best-title">
+      <h2 id="best-title">The best model on the test set</h2>
+      <p class="lede">Soft-Vote Top-5 on the 123-image test set (94 OSCC, 29 normal). The counts below follow directly from its reported sensitivity, specificity and precision.</p>
+      <div class="result-grid">
+        <div class="cm" role="table" aria-label="Confusion matrix">
+          <div role="row" class="cm-head"><span role="columnheader"></span><span role="columnheader">Predicted OSCC</span><span role="columnheader">Predicted normal</span></div>
+          <div role="row"><span role="rowheader">Actually OSCC</span><span role="cell" class="cm-good"><b>94</b>caught</span><span role="cell" class="cm-zero"><b>0</b>missed</span></div>
+          <div role="row"><span role="rowheader">Actually normal</span><span role="cell" class="cm-warn"><b>7</b>false alarms</span><span role="cell" class="cm-good"><b>22</b>cleared</span></div>
+        </div>
+        <dl class="facts">
+          <div><dt>Sensitivity</dt><dd>100%</dd></div>
+          <div><dt>Specificity</dt><dd>75.86%</dd></div>
+          <div><dt>AUC-ROC</dt><dd>0.979</dd></div>
+          <div><dt>95% bootstrap CI for accuracy</dt><dd>91.8% to 96.7%</dd></div>
+        </dl>
+      </div>
+      <p class="lede small">For a screening tool, a missed cancer costs far more than a false alarm, which a pathologist can rule out on review.</p>
+    </section>
+
+    <section aria-labelledby="method-title">
+      <h2 id="method-title">How it was built</h2>
+      <ol class="pipeline">
+        <li><b>Preprocess</b>Resize to 224×224, normalise stain colour in LAB space, sharpen contrast with CLAHE, denoise and unsharp-mask.</li>
+        <li><b>Augment</b>Rotations, flips and brightness changes, done by our own pipeline so the dataset's pre-augmented copies can't leak into the test set.</li>
+        <li><b>Train 14 networks</b>Seven ImageNet backbones, each with and without CBAM, ECA or self-attention, using Adam, early stopping and a stratified 80/10/10 split.</li>
+        <li><b>Combine</b>Soft-voting over the top 2 and top 5 models, plus a feature-fusion network on ResNet-50 and DenseNet-121 features.</li>
+        <li><b>Check</b>Bootstrap confidence intervals, McNemar and Wilcoxon tests, 5-fold cross-validation, and Grad-CAM.</li>
+      </ol>
+      <p class="disclaimer">A research and coursework project (CSE366 Artificial Intelligence, East West University). It is not a medical device and must not be used to diagnose anyone. The test set is small (29 normal images), and all images come from one public dataset.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made by Hasnat Abdullah and <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a>, Department of Computer Science and Engineering, East West University.</p>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script type="module" src="site/js/app.js"></script>
+</body>
+</html>
